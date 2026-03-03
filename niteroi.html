@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidades Inteligentes</title>
+</head>
+
+<style>
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+  background:#0f172a;
+  background-attachment: fixed;
+}
+
+/* Cabeçalho Largo e Imponente */
+.main-header {
+    width: 100%;
+    background: rgba(15, 20, 28, 0.95);
+    border-bottom: 3px solid #006eff; /* Linha de destaque azul */
+    padding: 25px 5%; /* Mais largo e com mais respiro */
+    position: fixed;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%; /* Ocupa tudo */
+}
+
+/* Logo Futurista */
+.logo {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    color: #00d4ff; /* Azul Neon */
+}
+
+/* Menu com Ícones e Cores */
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 40px; /* Espaçamento largo entre itens */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.nav-menu a i {
+    font-size: 20px;
+    color: #00d4ff;
+}
+
+.nav-menu a:hover {
+    color: #1ee9db;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Busca e Botão */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+    background: #1e2530;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    width: 200px;
+}
+
+.btn-login {
+    background: linear-gradient(90deg, #1a73e8, #00d4ff);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
+}
+
+
+/*------------------------
+/* Estilização da Seção Impactante */
+.impact-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 6%;
+    min-height: 80vh;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+   
+    padding: 60px;
+    border-radius: 40px;
+    max-width: 800px;
+    text-align: center;
+  
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(45, 212, 191, 0.4);
+}
+
+.badge {
+    background: rgba(45, 212, 191, 0.1);
+    color: #2dd4bf;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    display: inline-block;
+}
+
+.info-card h2 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.info-card h2 span {
+    color: #2dd4bf;
+    text-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
+}
+
+.info-card p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+}
+
+/* Linha de Ícones/Destaques */
+.stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.stat-item i {
+    font-size: 24px;
+    color: #3b82f6;
+}
+
+/* Botão de Impacto */
+.btn-impact {
+    display: inline-block;
+    padding: 18px 45px;
+    background: #fff;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 800;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-impact:hover {
+    background: #2dd4bf;
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(45, 212, 191, 0.4);
+}
+
+/*----- -------
+
+
+/* Garante que o li seja referência */
+.dropdown {
+    position: relative;
+}
+
+/* ESCONDE o submenu */
+.submenu {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #00000060;
+    border-radius: 10px;
+    list-style: none;
+    padding: 10px 0;
+    min-width: 220px;
+}
+
+/* Mostra somente quando passar o mouse em Pesquisas */
+.dropdown:hover .submenu {
+    display: block !important;
+}
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* HERO DIFERENTE */
+.hero-niteroi{
+    height:80vh;
+    background:url("Img/niteroi1.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-niteroi h1{
+    font-size:48px;
+    background:rgba(0,0,0,0.7);
+    padding:25px 50px;
+    border-radius:20px;
+}
+
+/* BLOCO HISTÓRICO LATERAL */
+.historia{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    padding:120px 8%;
+    flex-wrap:wrap;
+}
+
+.historia img{
+    width:500px;
+    max-width:100%;
+    border-radius:25px;
+}
+
+.historia-text{
+    flex:1;
+}
+
+.historia-text h2{
+    font-size:36px;
+    margin-bottom:20px;
+    color:#2dd4bf;
+}
+
+.historia-text p{
+    line-height:1.8;
+    margin-bottom:15px;
+    color:rgba(255,255,255,0.85);
+}
+
+/* BLOCO RECONHECIMENTO CENTRAL */
+.reconhecimento{
+    padding:100px 8%;
+    text-align:center;
+}
+
+.reconhecimento h2{
+    font-size:38px;
+    margin-bottom:60px;
+}
+
+.rank-cards{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.rank{
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    width:280px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.rank:hover{
+    transform:translateY(-10px);
+    border-color:#2dd4bf;
+}
+
+/* FOTO CENTRAL GRANDE */
+.foto-central{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.foto-central img{
+    width:100%;
+    max-width:1000px;
+    height:500px;
+    object-fit:cover;
+    border-radius:30px;
+}
+
+/* BLOCO INFRAESTRUTURA EM GRID */
+.infra{
+    padding:100px 8%;
+}
+
+.infra h2{
+    text-align:center;
+    font-size:36px;
+    margin-bottom:60px;
+}
+
+.infra-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:40px;
+}
+
+.infra-item{
+    background:rgba(255,255,255,0.05);
+    padding:35px;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.infra-item:hover{
+    background:rgba(255,255,255,0.1);
+}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+    .historia{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+
+
+
+
+
+</style>
+
+
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="ph ph-buildings"></i> SMART<span>Cities</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html"><i class="ph ph-house-line"></i> Smart Home</a></li>
+                  <li class="dropdown">
+<a href="#">Cidades Brasileiras</a>
+<ul class="submenu">
+<li><a href="salvador.html">Salvador</a></li>
+<br>
+<li><a href="bauneario camburiu.html">Bauneário Camboriú</a></li>
+<br>
+<li><a href="florioanopolis.html">Florianópolis</a></li>
+<br>
+<li><a href="niteroi.html">Niterói</a></li>
+</ul>
+</li>
+
+
+
+
+
+              <li class="dropdown">
+    <a href="#"><i class="ph ph-leaf"></i> Cidades Estrangeiras</a>
+    <ul class="submenu">
+        <li><a href="singapura.html">Singapura</a></li>
+        <br>
+        <li><a href="barcelona.html">Barcelona</a></li>
+        <br>
+        <li><a href="dubai.html">Dubai</a></li>
+        <br>
+              <li><a href="songdo.html">Songdo</a></li>
+    </ul>
+</li>
+
+
+<li class="dropdown">
+<a href="#" class="dropbtn">
+ <i class="ph ph-broadcast"></i> Pesquisas</a>
+<ul class="submenu">
+ <li><a href="pesquisa1.html">Dados Estatisticos</a></li><br>
+<li><a href="matematica.html">Matematica Integrada</a></li>
+    </ul>
+</li>
+
+                </ul>
+
+
+
+                
+            </nav>
+
+
+            <div class="header-right">
+               
+                    <i class="ph ph-magnifying-glass"></i>
+                </div>
+               <a href="areacidadao.html">
+    <button class="btn-login">Área do Cidadão</button>
+</a>
+            </div>
+        </div>
+    </header>
+
+
+
+
+
+
+<!-- BLOCO HISTÓRICO COM FOTO 2 -->
+<section class="historia">
+
+    <img src="https://cdn-clubecandeias.s3.sa-east-1.amazonaws.com/uploads/2017/04/Niteroi-2C-RJ-praias-e-pontos-turusticos.jpg" alt="Baía de Guanabara">
+
+    <div class="historia-text">
+        <h2>Origem Histórica</h2>
+        <p>
+            Tudo começa no século XVI, em meio a conflitos entre colonizadores e invasores.
+            O protagonista da fundação foi o cacique temiminó Arariboia.
+        </p>
+        <p>
+            Após ajudar os portugueses a expulsarem os franceses da Baía de Guanabara,
+            Arariboia recebeu uma sesmaria do outro lado da baía.
+        </p>
+        <p>
+            Em 22 de novembro de 1573, fundou a Aldeia de São Lourenço dos Índios,
+            tornando Niterói a única cidade brasileira fundada por um indígena.
+
+        <P>Hoje, Niterói não é apenas "vizinha do Rio"; ela se consolidou como uma das principais Smart Cities (Cidades Inteligentes) do Brasil. Essa transição não aconteceu por acaso, mas através de um planejamento que utiliza dados para melhorar a vida de quem mora ali.</P>
+        </p>
+    </div>
+
+</section>
+
+<!-- RECONHECIMENTO -->
+<section class="reconhecimento">
+
+    <h2>Reconhecimento Nacional</h2>
+
+    <div class="rank-cards">
+
+        <div class="rank">
+            <h3>🥉 3ª no Brasil</h3>
+            <p>Eleita uma das cidades mais inteligentes do país.</p>
+        </div>
+
+        <div class="rank">
+            <h3>🥇 1ª no RJ</h3>
+            <p>Líder no ranking estadual do Rio de Janeiro.</p>
+        </div>
+
+        <div class="rank">
+            <h3>📊 Gestão Inteligente</h3>
+            <p>Uso de dados para melhorar serviços públicos e finanças.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOTO 3 -->
+<section class="foto-central">
+    <img src="https://4flyrj.com.br/wp-content/uploads/2021/06/Praias-de-Niteroi-conheca-as-melhores-para-banho.jpg" alt="Infraestrutura de Niterói">
+</section>
+
+<!-- INFRAESTRUTURA E TECNOLOGIA -->
+<section class="infra">
+
+    <h2>Infraestrutura e Segurança</h2>
+
+    <div class="infra-grid">
+
+        <div class="infra-item">
+            <h3>🔐 Segurança e Defesa Civil</h3>
+            <p>Uso intensivo de tecnologia para monitoramento e prevenção de desastres.</p>
+        </div>
+
+        <div class="infra-item">
+            <h3>🏗️ Urbanismo</h3>
+            <p>Conclusão de obras de macrodrenagem e pavimentação.</p>
+        </div>
+
+        <div class="infra-item">
+            <h3>💡 Inovação Pública</h3>
+            <p>Investimentos em economia, finanças e serviços ao cidadão.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+ 
+
+</body>
+</html>
+<script>
+
+
+
+</script>

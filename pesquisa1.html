@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisas</title>
+</head>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+  background:#0f172a;
+  background-attachment: fixed;
+}
+
+/* Cabeçalho Largo e Imponente */
+.main-header {
+    width: 100%;
+    background: rgba(15, 20, 28, 0.95);
+    border-bottom: 3px solid #006eff; /* Linha de destaque azul */
+    padding: 25px 5%; /* Mais largo e com mais respiro */
+    position: fixed;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%; /* Ocupa tudo */
+}
+
+/* Logo Futurista */
+.logo {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    color: #00d4ff; /* Azul Neon */
+}
+
+/* Menu com Ícones e Cores */
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 40px; /* Espaçamento largo entre itens */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.nav-menu a i {
+    font-size: 20px;
+    color: #00d4ff;
+}
+
+.nav-menu a:hover {
+    color: #1ee9db;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+
+
+/*---------------------------------------
+
+/* Busca e Botão */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+    background: #1e2530;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    width: 200px;
+}
+
+.btn-login {
+    background: linear-gradient(90deg, #1a73e8, #00d4ff);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
+}
+
+/* Garante que o li seja referência */
+.dropdown {
+    position: relative;
+}
+
+/* ESCONDE o submenu */
+.submenu {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #0000002f;
+    border-radius: 10px;
+    list-style: none;
+    padding: 10px 0;
+    min-width: 220px;
+}
+
+/* Mostra somente quando passar o mouse em Pesquisas */
+.dropdown:hover .submenu {
+    display: block !important;
+}
+
+
+
+
+
+/*--------------------------------------------------
+/* ===== SEÇÃO MERCADO & RANKINGS ===== */
+
+.market-section{
+    padding:120px 6%;
+}
+
+.market-container{
+    max-width:1300px;
+    margin:auto;
+    text-align:center;
+}
+
+.market-title{
+    font-size:42px;
+    color:#fff;
+    font-weight:800;
+    margin-bottom:70px;
+}
+
+.market-title span{
+    color:#00d4ff;
+    text-shadow:0 0 20px rgba(0,212,255,0.5);
+}
+
+.market-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+    gap:40px;
+}
+
+/* CARD FUTURISTA */
+
+.market-card{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(25px);
+    padding:45px;
+    border-radius:30px;
+    color:#fff;
+    text-align:left;
+    transition:0.4s;
+    border:1px solid rgba(0,212,255,0.2);
+}
+
+.market-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.7);
+    border:1px solid rgba(0,212,255,0.5);
+}
+
+.market-card h3{
+    font-size:22px;
+    margin-bottom:20px;
+    color:#00d4ff;
+}
+
+.market-card p{
+    font-size:15px;
+    line-height:1.7;
+    margin-bottom:15px;
+    opacity:0.9;
+}
+
+.market-card ul{
+    padding-left:18px;
+}
+
+.market-card li{
+    margin-bottom:8px;
+    font-size:14px;
+    opacity:0.85;
+}
+
+
+/*------------------------------
+
+
+/* ===== 3 FOTOS + CAIXA TRANSPARENTE FIXA ===== */
+
+.triple-photo-section{
+    padding:120px 0;
+}
+
+.photo-block{
+    position:relative;
+    height:500px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background-size:cover;
+    background-position:center;
+    border-radius: 5%;
+}
+
+/* camada escura */
+.photo-block::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+/* CAIXA TRANSPARENTE ELEGANTE */
+.glass-box{
+    position:relative;
+    z-index:2;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius:30px;
+    padding:50px;
+    text-align:center;
+    color:#fff;
+    max-width:700px;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 50px rgba(0,0,0,0.6);
+}
+
+.glass-box h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.glass-box span{
+    color:#00d4ff;
+    text-shadow:0 0 20px rgba(0,212,255,0.4);
+}
+
+.glass-number{
+    font-size:65px;
+    font-weight:900;
+    margin:20px 0;
+    color:#1ee9db;
+}
+
+.glass-box p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+
+
+</style>
+
+
+
+
+
+
+
+
+
+
+<body>
+   
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="ph ph-buildings"></i> SMART<span>Cities</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html"><i class="ph ph-house-line"></i> Smart Home</a></li>
+                     <li class="dropdown">
+<a href="#">Cidades Brasileiras</a>
+<ul class="submenu">
+<li><a href="salvador.html">Salvador</a></li>
+<br>
+<li><a href="bauneario camburiu.html">Bauneário Camboriú</a></li>
+<br>
+<li><a href="florioanopolis.html">Florianópolis</a></li>
+<br>
+<li><a href="niteroi.html">Niterói</a></li>
+</ul>
+</li>
+                   <li class="dropdown">
+    <a href="#"><i class="ph ph-leaf"></i> Cidades Estrangeiras</a>
+    <ul class="submenu">
+        <li><a href="singapura.html">Singapura</a></li>
+        <br>
+        <li><a href="barcelona.html">Barcelona</a></li>
+        <br>
+        <li><a href="dubai.html">Dubai</a></li>
+        <br>
+              <li><a href="songdo.html">Songdo</a></li>
+    </ul>
+</li>
+
+                    
+                 <li class="dropdown">
+    <a href="#" class="dropbtn">
+        <i class="ph ph-broadcast"></i> Pesquisas
+    </a>
+
+    <ul class="submenu">
+        <li><a href="pesquisa1.html">Dados Estatisticos</a></li>
+<br>
+        <li><a href="matematica.html">Matematica Integrada</a></li>
+    </ul>
+</li>
+                </ul>
+
+
+
+                
+            </nav>
+
+
+            <div class="header-right">
+               
+                    <i class="ph ph-magnifying-glass"></i>
+                </div>
+               <a href="areacidadao.html">
+    <button class="btn-login">Área do Cidadão</button>
+</a>
+            </div>
+        </div>
+    </header>
+
+
+
+
+<section class="market-section">
+    <div class="market-container">
+
+        <h2 class="market-title">
+            Mercado & <span>Rankings Globais</span>
+        </h2>
+
+        <div class="market-grid">
+
+            <!-- DADOS DE MERCADO -->
+            <div class="market-card">
+                <h3>📊 Dados de Mercado (Economia Global)</h3>
+                <p>
+                    O investimento em tecnologia urbana acelera exponencialmente,
+                    impulsionado por Inteligência Artificial e redes 5G.
+                </p>
+
+                <ul>
+                    <li><strong>Mercado Global 2025:</strong> US$ 952 bilhões</li>
+                    <li><strong>Projeção 2026:</strong> acima de US$ 1,1 trilhão</li>
+                    <li><strong>CAGR:</strong> crescimento médio entre 18% e 23% ao ano</li>
+                    <li><strong>Hardware:</strong> cerca de US$ 274 bilhões investidos</li>
+                </ul>
+            </div>
+
+            <!-- RANKING MUNDIAL -->
+            <div class="market-card">
+                <h3>🌍 Smart City em  (2025-2026)</h3>
+
+                <ul>
+                    <li><strong>Zurique (Suíça)</strong> – Liderança em qualidade de vida</li>
+                    <li><strong>Oslo (Noruega)</strong> – Transporte eletrificado</li>
+                    <li><strong>Genebra (Suíça)</strong> – Governança digital</li>
+                </ul>
+
+                <p>
+                    Dubai e Abu Dhabi entraram no Top 10
+                    devido ao uso massivo de IA em serviços públicos.
+                </p>
+            </div>
+
+            <!-- RANKING BRASIL -->
+            <div class="market-card">
+                <h3> As 10 SMART Cities mais inteligentes do Brasil</h3>
+
+                <p>O Brasil avalia 75 indicadores em 5.570 municípios.</p>
+
+                <ul>
+                    <li>Vitória (ES)</li>
+                    <li>Florianópolis (SC)</li>
+                    <li>Niterói (RJ)</li>
+                    <li>São Paulo (SP)</li>
+                    <li>Curitiba (PR)</li>
+                    <li>Recife (PE)</li>
+                    <li>Santos (SP)</li>
+                    <li>São Caetano do Sul (SP)</li>
+                    <li>Belo Horizonte (MG)</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<section class="triple-photo-section">
+
+    <!-- FOTO 1 -->
+    <div class="photo-block"
+         style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1920&q=80');">
+
+        <div class="glass-box">
+            <h2>Mercado Global <span>Smart Cities</span></h2>
+            <div class="glass-number">US$ 952B</div>
+            <p>Investimento estimado em tecnologia urbana para 2025.</p>
+        </div>
+
+    </div>
+
+    <!-- FOTO 2 -->
+    <div class="photo-block"
+         style="background-image:url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1f?auto=format&fit=crop&w=1920&q=80');">
+
+        <div class="glass-box">
+            <h2>Crescimento Médio <span>Anual</span></h2>
+            <div class="glass-number">23%</div>
+            <p>Taxa de crescimento do setor de cidades inteligentes.</p>
+        </div>
+
+    </div>
+
+    <!-- FOTO 3 -->
+    <div class="photo-block"
+         style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80');">
+
+        <div class="glass-box">
+            <h2>Dispositivos <span>IoT</span></h2>
+            <div class="glass-number">120B+</div>
+            <p>Quantidade prevista de dispositivos conectados até 2028.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+</body>
+</html>

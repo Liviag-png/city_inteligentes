@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cidades Inteligentes</title>
+</head>
+
+<style>
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+  background:#0f172a;
+  background-attachment: fixed;
+}
+
+/* Cabeçalho Largo e Imponente */
+.main-header {
+    width: 100%;
+    background: rgba(15, 20, 28, 0.95);
+    border-bottom: 3px solid #006eff; /* Linha de destaque azul */
+    padding: 25px 5%; /* Mais largo e com mais respiro */
+    position: fixed;
+    top: 0;
+    z-index: 999;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%; /* Ocupa tudo */
+}
+
+/* Logo Futurista */
+.logo {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    color: #00d4ff; /* Azul Neon */
+}
+
+/* Menu com Ícones e Cores */
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 40px; /* Espaçamento largo entre itens */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.nav-menu a i {
+    font-size: 20px;
+    color: #00d4ff;
+}
+
+.nav-menu a:hover {
+    color: #1ee9db;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Busca e Botão */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+    background: #1e2530;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #30363d;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #fff;
+    outline: none;
+    width: 200px;
+}
+
+.btn-login {
+    background: linear-gradient(90deg, #1a73e8, #00d4ff);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
+}
+
+
+/*------------------------
+/* Estilização da Seção Impactante */
+.impact-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 6%;
+    min-height: 80vh;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+   
+    padding: 60px;
+    border-radius: 40px;
+    max-width: 800px;
+    text-align: center;
+  
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(45, 212, 191, 0.4);
+}
+
+.badge {
+    background: rgba(45, 212, 191, 0.1);
+    color: #2dd4bf;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    display: inline-block;
+}
+
+.info-card h2 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.info-card h2 span {
+    color: #2dd4bf;
+    text-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
+}
+
+.info-card p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+}
+
+/* Linha de Ícones/Destaques */
+.stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.stat-item i {
+    font-size: 24px;
+    color: #3b82f6;
+}
+
+/* Botão de Impacto */
+.btn-impact {
+    display: inline-block;
+    padding: 18px 45px;
+    background: #fff;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 800;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn-impact:hover {
+    background: #2dd4bf;
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(45, 212, 191, 0.4);
+}
+
+/*----- -------
+
+
+/* Garante que o li seja referência */
+.dropdown {
+    position: relative;
+}
+
+/* ESCONDE o submenu */
+.submenu {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #00000060;
+    border-radius: 10px;
+    list-style: none;
+    padding: 10px 0;
+    min-width: 220px;
+}
+
+/* Mostra somente quando passar o mouse em Pesquisas */
+.dropdown:hover .submenu {
+    display: block !important;
+}
+
+
+
+
+/* ===== CARROSSEL LUXO FULL SCREEN ===== */
+
+.lux-carousel{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.lux-slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition: opacity 1.5s ease-in-out;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.lux-slide.active{
+    opacity:1;
+    z-index:2;
+}
+
+.lux-overlay{
+    background: rgba(0,0,0,0.55);
+    padding:60px;
+    border-radius:30px;
+    backdrop-filter: blur(20px);
+    text-align:center;
+    color:white;
+    max-width:800px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.lux-overlay h2{
+    font-size:48px;
+    margin-bottom:20px;
+    font-weight:800;
+}
+
+.lux-overlay p{
+    font-size:20px;
+    opacity:0.9;
+}
+
+
+
+
+/* ===== SEÇÃO FEATURES PREMIUM ===== */
+
+.features-section{
+    padding:110px 6%;
+}
+
+.features-container{
+    max-width:1200px;
+    margin:auto;
+    text-align:center;
+}
+
+.features-title{
+    font-size:42px;
+    color:#fff;
+    margin-bottom:60px;
+    font-weight:800;
+}
+
+.features-title span{
+    color:#00d4ff;
+    text-shadow:0 0 20px rgba(0,212,255,0.4);
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:40px;
+}
+
+.feature-box{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    padding:40px;
+    border-radius:25px;
+    transition:0.4s;
+    color:#fff;
+}
+
+.feature-box i{
+    font-size:40px;
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.feature-box h3{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.feature-box p{
+    font-size:15px;
+    opacity:0.85;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0, 0, 0, 0.873);
+}
+
+
+
+/* ===== SEÇÃO DESAFIOS SMART CITY ===== */
+
+.challenges-section{
+    padding:110px 6%;
+}
+
+.challenges-container{
+    max-width:1200px;
+    margin:auto;
+    text-align:center;
+}
+
+.challenges-title{
+    font-size:42px;
+    color:#fff;
+    margin-bottom:60px;
+    font-weight:800;
+}
+
+.challenges-title span{
+    color:#00d4ff;
+    text-shadow:0 0 20px rgba(255,77,109,0.4);
+}
+
+.challenges-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap:40px;
+}
+
+.challenge-box{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    padding:40px;
+    border-radius:25px;
+    transition:0.4s;
+    color:#fff;
+    text-align:left;
+}
+
+.challenge-box i{
+    font-size:40px;
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+.challenge-box h3{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.challenge-box p{
+    font-size:15px;
+    opacity:0.85;
+    line-height:1.6;
+}
+
+.challenge-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+
+
+
+.submenu li a {
+    transition: 0.3s;
+}
+
+/* Quando estiver ativo (clicado) */
+.submenu li a.active {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00d4ff;
+}
+
+
+
+
+
+</style>
+
+
+
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="ph ph-buildings"></i> SMART<span>Cities</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html"><i class="ph ph-house-line"></i> Smart Home</a></li>
+                <li class="dropdown">
+<a href="#">Cidades Brasileiras</a>
+<ul class="submenu">
+<li><a href="salvador.html">Salvador</a></li>
+<br>
+<li><a href="bauneario camburiu.html">Bauneário Camboriú</a></li>
+<br>
+<li><a href="florioanopolis.html">Florianópolis</a></li>
+<br>
+<li><a href="niteroi.html">Niterói</a></li>
+</ul>
+</li>
+
+
+              <li class="dropdown">
+    <a href="#"><i class="ph ph-leaf"></i> Cidades Estrangeiras</a>
+    <ul class="submenu">
+        <li><a href="singapura.html">Singapura</a></li>
+        <br>
+        <li><a href="barcelona.html">Barcelona</a></li>
+        <br>
+        <li><a href="dubai.html">Dubai</a></li>
+        <br>
+              <li><a href="songdo.html">Songdo</a></li>
+    </ul>
+</li>
+
+
+<li class="dropdown">
+<a href="#" class="dropbtn">
+ <i class="ph ph-broadcast"></i> Pesquisas</a>
+<ul class="submenu">
+ <li><a href="pesquisa1.html">Dados Estatisticos</a></li><br>
+<li><a href="matematica.html">Matematica Integrada</a></li>
+    </ul>
+</li>
+
+                </ul>
+
+
+
+                
+            </nav>
+
+
+            <div class="header-right">
+               
+                    <i class="ph ph-magnifying-glass"></i>
+                </div>
+               <a href="areacidadao.html">
+    <button class="btn-login">Área do Cidadão</button>
+</a>
+            </div>
+        </div>
+    </header>
+
+<br><br><br><Br><BR>
+
+
+<section class="lux-carousel">
+
+    <div class="lux-slide active" 
+    style=" background-image: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390');">
+        <div class="lux-overlay">
+            <h2>Mobilidade Inteligente</h2>
+            <p>Transporte conectado, menos congestionamento e mais eficiência urbana.</p>
+        </div>
+    </div>
+
+    <div class="lux-slide" 
+    style=" background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d'); ">
+        <div class="lux-overlay">
+            <h2>Energia Sustentável</h2>
+            <p>Uso inteligente de energia limpa e redução de impacto ambiental.</p>
+        </div>
+    </div>
+
+    <div class="lux-slide" 
+    style="background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1920&q=80');">
+        <div class="lux-overlay">
+            <h2>Segurança Digital</h2>
+            <p>Monitoramento inteligente e proteção de dados em tempo real.</p>
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+    
+
+<section class="impact-section">
+    <div class="info-card">
+       
+        <h2>O que são as  <span> SMART  Cities</span></h2>
+        <p>
+           Uma smart city (cidade inteligente) é um ambiente urbano que utiliza tecnologias de informação e comunicação (TIC), conectividade e dados em tempo real para otimizar serviços, aumentar a eficiência, promover a sustentabilidade e elevar a qualidade de vida dos cidadãos. Focada na gestão inteligente de recursos, ela melhora mobilidade, segurança e infraestrutura com foco no ser humano. 
+ 
+            <strong>tempo</strong> e a <strong>qualidade de vida</strong> para as pessoas.
+        </p>
+        <div class="stats-row">
+            <div class="stat-item">
+                <i class="ph ph-lightning"></i>
+               
+            </div>
+            <div class="stat-item">
+                <i class="ph ph-users"></i>
+             
+            </div>
+        </div>
+       
+    </div>
+</section>
+
+
+<section class="features-section">
+    <div class="features-container">
+
+        <h2 class="features-title">Características de uma <span>Smart City</span></h2>
+
+        <div class="features-grid">
+
+            <div class="feature-box">
+                <i class="ph ph-wifi-high"></i>
+                <h3>Conectividade e IoT</h3>
+                <p>Uso de sensores e Internet das Coisas para monitorar trânsito, iluminação e gestão de resíduos em tempo real.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="ph ph-car"></i>
+                <h3>Mobilidade Eficiente</h3>
+                <p>Transporte inteligente, ciclovias integradas e conceito de cidades de 15 minutos.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="ph ph-leaf"></i>
+                <h3>Sustentabilidade</h3>
+                <p>Energia renovável, gestão eficiente da água e redução das emissões de carbono.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="ph ph-heartbeat"></i>
+                <h3>Qualidade de Vida</h3>
+                <p>Melhorias na segurança, saúde, educação e espaços urbanos humanizados.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section class="challenges-section">
+    <div class="challenges-container">
+
+        <h2 class="challenges-title">
+            Desafios das <span>Smart Cities</span>
+        </h2>
+
+        <div class="challenges-grid">
+
+            <div class="challenge-box">
+                <i class="ph ph-lock-key"></i>
+                <h3>Privacidade e Segurança de Dados</h3>
+                <p>
+                     A coleta constante de dados por sensores, câmeras e aplicativos levanta debates importantes.
+                    <p>Onde termina a gestão eficiente e começa a invasão de privacidade?</p>
+                    <p>Além disso, sistemas centralizados podem ser alvo de ataques hackers,
+                    colocando redes elétricas e sistemas urbanos em risco.</p>
+                </p>
+            </div>
+
+            <div class="challenge-box">
+                <i class="ph ph-buildings"></i>
+                <h3>Alto Custo e Infraestrutura</h3>
+                <p>
+                    Adaptar cidades antigas para suportar sensores IoT e fibra óptica é extremamente caro.
+                    <p>Tubulações antigas, fiação aérea e estruturas ultrapassadas dificultam a modernização.</p>
+                     <p>A manutenção contínua desses dispositivos também gera altos custos.</p>
+                </p>
+            </div>
+
+            <div class="challenge-box">
+                <i class="ph ph-users-three"></i>
+                <h3>Exclusão Digital</h3>
+                <p>
+                    A digitalização dos serviços públicos pode ampliar desigualdades.
+                    <p>Nem todos possuem acesso à internet ou smartphones.</p>
+                    <p>Existe o risco de criar cidades "de duas velocidades",
+                    onde apenas bairros mais ricos usufruem da tecnologia.</p>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+    
+
+</body>
+</html>
+
+
+<script>
+
+let slides = document.querySelectorAll(".lux-slide");
+let index = 0;
+
+function changeSlide(){
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}
+
+setInterval(changeSlide, 5000);
+</script>
